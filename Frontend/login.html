@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="Assets/Css/log-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <section class="login">
+        <nav class="navbar">
+            <div class="logo">Phoenix Library</div>
+            <ul class="links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+                <li><a href="#" class="active">Login</a></li>
+            </ul>
+            <div class="search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for a book">
+            </div>
+        </nav>
+        <div class="info">
+            <h2 class="headind">Login</h2>
+            <form action="./index.html" method="get">
+                <ul class="data">
+                <li class="mail"><input type="email" placeholder="your email" autofocus required></li>
+                <li class="pass"><input type="password" placeholder="your password" required></li>
+                </ul>
+                <div class="remember-forget">
+                    <input id="lin1" type="checkbox"  value="Remember me">
+                    <label for="lin1">Remember me</label>
+                    <a href="#">Forget your password?</a>
+                </div>
+                <div class="btn">
+                    <input type="submit" class="log-btn" value="Login">
+                </div>
+                
+            </form>
+        </div>
+    </section>
+</body>
+</html>

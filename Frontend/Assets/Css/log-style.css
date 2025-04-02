@@ -1,4 +1,4 @@
-* {
+*{
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
     box-sizing: border-box;
@@ -12,20 +12,22 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
 }
-
-.home {
+a {
+    text-decoration: none;
+    color: black;
+}
+.login{
     background-image: url(../Images/HomeBackground.gif);
     background-size: cover;
     background-position: center;
-    min-height: 100vh;
+    height: 100vh;
     border-radius: 15px;
     position: relative;
     padding: 15px;
-} 
+}
 
-.home::before {
+.login::before {
     content: "";
     display: block;
     width: 100%;
@@ -34,38 +36,35 @@ body {
     top: 0;
     left: 0;
     background-color: black;
-    opacity: 0.2;
+    opacity: 0.6;
     z-index: 0;
 }
-
-.home .navbar {
+.login .navbar {
     position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 5%;
     background-color: rgba(0, 0, 0, 0.2);
     color: #ffffff;
     width: 100%;
     border-radius: 15px 15px 0 0;
 }
-
-.home .navbar .logo {
+.login .navbar .logo {
     font-size: 1.5rem;
     font-weight: bold;
     margin: 10px 0;
 }
 
-.home .navbar .links {
+.login .navbar .links {
     list-style: none;
     display: flex;
-    gap: 15px;
+    gap: 3px;
     padding: 0;
     margin: 10px 0;
 }
 
-.home .navbar .links li a {
+.login .navbar .links li a {
     color: #ffffff;
     text-decoration: none;
     font-size: 1rem;
@@ -74,71 +73,94 @@ body {
     font-weight: 600;
 }
 
-.home .navbar .links li a:hover {
+.login .navbar .links li a:hover {
     background-color: rgba(128, 128, 128, 0.5);
     text-align: center;
     border-radius: 15px ;
 }
-
-.home .navbar .links li .active{
+.login .navbar .links li .active{
     background-color: rgba(128, 128, 128, 0.5);
     text-align: center;
     border-radius: 15px ;
 }
-
-.home .navbar .search {
+.login .navbar .search {
     width: 100%;
     order: 3;
     margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.home .navbar .search input {
+.login .navbar .search i{
+    cursor: pointer;
+}
+.login .navbar .search input {
     width: 100%;
     padding: 8px;
     border-radius: 15px;
     border: none;
 }
-
-.home .description {
+.login .info{
     position: relative;
-    padding: 20px 5%;
-    color: rgb(241, 239, 227);
-    padding-top: 50px;
-    line-height: 1.2;
-    text-align: center;
-}
-
-.home .description h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-
-.home .description h2 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-}
-
-.home .description p {
     width: 100%;
-    max-width: 500px;
-    line-height: 1.4;
-    font-size: 1rem;
-    margin: 0 auto 30px;
+    text-align: center;
+    border-radius: 30px;
+    background-color: rgba(128, 128, 128,0.6);
 }
-
-.home .button {
+.login .info .remember-forget{
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    padding: 0 5%;
-    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%;
+    margin: 0 auto 30px;
+    font-size: 12px;
+    opacity: 0.7;
+    
+}
+.login .info .remember-forget a{
+    padding-left: 30px;
+
 }
 
-button {
-    position: relative;
+.login .info h2{
+    font-weight: bold;
+    color: white;
+    font-size: 35px;
+    margin: 50px;
+    padding-top: 50px;
+}
+.login .info .data{
+    list-style: none;
+    padding: 0;
+}
+.login .info .mail input {
+    padding: 10px;
+    font-size: 16px;
+    width: 70%;
+    border-radius: 10px;
+    box-shadow: 0px 0px 7px #aaa;
+    border: 1px solid #ccc;
+    margin-bottom: 30px; 
+}
+
+.login .info .pass input {
+    padding: 10px;
+    font-size: 16px;
+    width: 70%;
+    border-radius: 10px;
+    box-shadow: 0px 0px 7px #aaa;
+    border: 1px solid #ccc;
+}
+
+input[type="checkbox"] {
+    accent-color: #8a0f93; 
+}
+
+.login .info .btn .log-btn {
     outline: none;
     border: none;
-    background: linear-gradient(45deg, #8a0f93, #1f1f96);
+    background:linear-gradient(45deg, #8a0f93, #1f1f96);;
     color: whitesmoke;
     width: 100px;
     padding: 10px;
@@ -146,85 +168,56 @@ button {
     cursor: pointer;
     transition: all 0.3s;
     font-size: 0.9rem;
+    margin: 5px 10px 100px;
+    
 }
 
-button:hover {
+.login .info .btn .log-btn:hover {
     background-color: white;
     opacity: 1;
     color: black;
 }
 
-/* Medium devices (tablets, 768px and up) */
+@media (min-width: 568px) {
+    .login .info{
+        width: 50%;
+        margin: auto;
+    }
+}
+
+
 @media (min-width: 768px) {
-    .home .navbar {
+    .login .navbar {
         flex-wrap: nowrap;
         padding: 10px 50px;
     }
     
-    .home .navbar .logo {
+    .login .navbar .logo {
         font-size: 1.8rem;
     }
     
-    .home .navbar .links {
+    .login .navbar .links {
         gap: 25px;
     }
     
-    .home .navbar .links li a {
+    .login .navbar .links li a {
         font-size: 1.1rem;
     }
     
-    .home .navbar .search {
+    .login .navbar .search {
         width: auto;
         order: 0;
         margin-top: 0;
     }
     
-    .home .navbar .search input {
-        width: 200px;
-    }
-    
-    .home .description {
-        text-align: left;
-        padding-left: 50px;
-        padding-top: 100px;
-    }
-    
-    .home .description h1 {
-        font-size: 3rem;
-    }
-    
-    .home .description h2 {
-        font-size: 2rem;
-    }
-    
-    .home .description p {
-        font-size: 1.1rem;
-        margin-left: 0;
-    }
-    
-    .home .button {
-        justify-content: flex-start;
-        padding-left: 50px;
-    }
+    .login .navbar .search input {
+        width: 200px
+    }
 }
 
-/* Large devices (desktops, 992px and up) */
-@media (min-width: 992px) {
-    .home .description h1 {
-        font-size: 4rem;
+
+@media (min-width: 1100px) {
+    .login .info{
+        width: 25%;
     }
-    
-    .home .description h2 {
-        font-size: 3rem;
-    }
-    
-    .home .description p {
-        font-size: 1.3rem;
-    }
-    
-    button {
-        width: 120px;
-        padding: 12px;
-        font-size: 1rem
-    }
 }
