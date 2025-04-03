@@ -21,7 +21,6 @@ body {
     background-position: center;
     background-attachment: fixed;
     min-height: 100vh;
-    border-radius: 15px;
     position: relative;
     padding: 15px;
 } 
