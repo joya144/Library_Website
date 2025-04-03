@@ -125,7 +125,7 @@ body {
     align-items: center;
 }
 
-.categories button {
+button {
     position: relative;
     outline: none;
     border: none;
@@ -139,7 +139,7 @@ body {
     font-size: 1.1rem;
 }
 
-.categories button:hover {
+button:hover {
     background-color: white;
     opacity: 1;
     color: black;
@@ -176,6 +176,7 @@ body {
     text-align: center;
     cursor: pointer;
     border-radius: 20px;
+    margin-bottom: 50px;
 }
 
 .books .book::before {
@@ -233,6 +234,26 @@ body {
 
 .books .book .more .rating{
     color: yellow;
+}
+
+
+.books .book .buttons{
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.books .book .buttons .edit:hover{
+    background: linear-gradient(45deg, #b3157a, #2929b3);
+    color: white;
+}
+
+.books .book .buttons .delete:hover{
+    background: linear-gradient(45deg, #c2185b, #6d0f28);
+    color: #f8d7da;
 }
 
 @media (min-width: 590px)
