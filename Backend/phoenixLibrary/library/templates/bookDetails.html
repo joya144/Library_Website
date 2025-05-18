@@ -1,26 +1,28 @@
-{% load static %}
+{%load static%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <title>Book details</title>
-    <link rel="stylesheet" href="{%static "Css/book-details.css"%}">
+    <link rel="stylesheet" href="{%static 'css/book-details.css'%}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
+<body data-logged-in="{{ user.is_authenticated|yesno:'true,false' }}" data-is-admin="{% if user.is_authenticated and user.role == 'admin' %}true{% else %}false{% endif %}">
+
     <section class="book_details">
         <nav class="navbar">
             <div class="logo">Phoenix Library</div>
+
             <ul class="links">
                 <li><a href="../../../">Home</a></li>
                 <li><a href="../../" class="active">Books</a></li>
+                <li id="myBooksLink"><a href="../../../mybooks/">My Books</a></li>
+                <li id="addBookLink"><a href="../../../addbook/">Add Book</a></li>
+                <li><a id="logoutLink" href="../../../logout/">Logout</a></li>
                 <li><a id="signupLink" href="../../../signup/">SignUp</a></li>
                 <li><a id="loginLink" href="../../../login/">Login</a></li>
-                <li id="myBooksLink" ><a href="../../../mybooks/">My Books</a></li>
-                <li id="addBookLink" ><a href="../../../addbook/">Add Book</a></li>
-                <li><a id="logoutLink" href="../../../" >Logout</a></li>
-
             </ul>
             <div class="search">
                 <i class="fas fa-search"></i>
@@ -29,34 +31,42 @@
         </nav>
         <div class="content" >
             <div class="book-info">
-                <h1>Harry Potter and the Sorcerer's Stone: 25th Anniversary Edition (Harry Potter Series #1)</h1>
-                <div class="author">by J. K. Rowling </div>
-                <div class="Illustrator">Illustrated by Mary GrandPré</div>
-                <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐ 5.0<div class="harry">Fantasy</div></div>
+                <h1>{{ book.title }}</h1>
+                <div class="author">by {{ book.author }} </div>
+                <div class="Illustrator">Illustrated by {{ book.illustrator }}</div>
+                <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐ 5.0<div class="harry">{{ book.category }}</div></div>
                 <hr/>
                 <div class="type">Paperback</div>
-                <div class="price">$12.99 <button class="borrow-btn">borrow</button></div>
+                <div class="price">${{ book.price }}
+                    {% if user.is_authenticated and user.role == "user" and book.available %}
+                        <form method="POST" action="{% url 'borrow_book' book.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="borrow-btn">Borrow</button>
+                        </form>
+                    {% endif %}
+                </div>
                 <hr/>
-                <p class="description">Harry Potter has never been the star of a Quidditch team, scoring points while riding a broom far above the ground. He knows no spells, has never helped to hatch a dragon, and has never worn a cloak of invisibility.</p>
+                <p class="description">{{ book.description }}</p>
             </div>
             <div class="book-image">
-                <img src="https://prodimage.images-bn.com/pimages/9781338299144_p0_v4_s600x595.jpg" alt="Harry Potter Book">
-                <button class="fav-btn">Available</button>
+                <img src="{{book.cover.url}}" alt="Book cover">
+                <button class="fav-btn">
+                    {% if book.available %}
+                        Available
+                    {% else %}
+                        Unavailable
+                    {% endif %}
+                </button>
             </div>
         </div>
-        <div class="books" >
-        </div>
-        <div class="modal">
-            <h2><i class="fas fa-info-circle" style="margin-right: 10px;"></i>Borrowing</h2>
-            <p>Are you sure you want to borrow this book?</p>
-            <div class="buttons">
-                <button class="borrow">borrow</button>
-                <button class="cancel">cancel</button>
-            </div>
-        </div>
-        <script src="Js/details.js"></script>
-        <script src="Js/search.js"></script>
-        <script src="Js/logout.js"></script>
+        <script src="{% static 'java/details.js'%}"></script>
+        <script src="{% static 'java/search.js' %}"></script>
     </section>
 </body>
 </html>
+
+
+
+
+
+

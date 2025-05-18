@@ -18,11 +18,11 @@ class CustomUser(AbstractUser):
 class Book(models.Model):
     title = models.CharField(max_length=255)
     author = models.CharField(max_length=255)
-    illustrator = models.CharField(max_length=255)
+    illustrator = models.CharField(max_length=255, blank=True, default='')
     category = models.CharField(max_length=100)
     price = models.DecimalField(max_digits=6, decimal_places=2)
     description = models.TextField()
-    cover = models.URLField()
+    cover = models.ImageField(upload_to='book_covers/')
     available = models.BooleanField(default=True)
     borrowed_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

@@ -24,6 +24,31 @@
             </div>
         </nav>
         <div class="books">
+        {% if userBooks|length == 0 %}
+            <h1 class = "no-books-message">
+                No Books Available
+            </h1>
+        {%else%}
+            {%for book in userBooks%}
+                <div class = 'book'>
+                    <a href="{% url 'bookDetails' book.id %}">
+                        <img src="{{book.cover.url}}" alt="book cover">
+                        <div class="description">{{book.title}}</div>
+                        <div class="more">
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="author">by <u>{{book.author}}</u></div>
+                        </div>
+                    </a>
+                    <button class="return" data-id='{{book.id}}'>Return</button>
+                </div>
+            {%endfor%}
+        {%endif%}
         </div>
         <div class="modal">
             <h2><i class="fas fa-info-circle" style="margin-right: 10px;"></i>Return book</h2>
@@ -33,9 +58,9 @@
                 <button class="cancel">Cancel</button>
             </div>
         </div>
-        <script src="Js/myBooks.js"></script>
-        <script src="Js/search.js"></script>
-        <script src="Js/logout.js"></script>
+        <script src="{%static 'java/myBooks.js'%}"></script>
+        <script src="{%static 'java/search.js'%}"></script>
+        <script src="{%static 'java/logout.js'%}"></script>
     </section>
 </body>
 </html>

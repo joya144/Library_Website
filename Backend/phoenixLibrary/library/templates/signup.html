@@ -1,16 +1,16 @@
-{%load static%}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SignUp Page</title>
-    <link rel="stylesheet" href="{%static "Css/sign-style.css" %}">
+    <title>Sign Up - Phoenix Library</title>
+    <link rel="stylesheet" href="{% static 'css/sign-style.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <section class="SignUp">
-        <nav class="navbar">
+    <div class="SignUp">
+        <div class="navbar">
             <div class="logo">Phoenix Library</div>
             <ul class="links">
                 <li><a href="../">Home</a></li>
@@ -19,33 +19,48 @@
                 <li><a href="../login/">Login</a></li>
             </ul>
             <div class="search">
+                <input type="text" placeholder="Search...">
                 <i class="fas fa-search"></i>
-                <input type="text" placeholder="Search for a book">
             </div>
-        </nav>
+        </div>
         <div class="info">
-            <h2 class="headind">Sign Up</h2>
-            <form id="signupForm" method="post">
-                <ul class="data">
-                    <li class="name"><input type="name" required placeholder="your name" name="name" autofocus></li>
-                    <li class="mail"><input type="email" placeholder="E-mail" name="mail"  required></li>
-                    <li class="pass"><input type="password" placeholder="Password" name="pass" required></li>
-                    <li class="con-pass"><input type="password"  placeholder="Confirm Password" name="con-pass" required></li>
-                </ul>
-                <div class="admin">
-                    <input id="lin1" type="checkbox"  value="Admin">
-                    <label for="lin1">Admin</label>
+            <h2>Sign Up</h2>
+            <form id="signupForm" method="POST">
+                {% csrf_token %}
+                <div class="data">
+                    {% if form.errors %}
+                        <div id="error-message" style="color: coral; font-size: 16px; margin-bottom: 20px;">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                {{ error }}<br>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="name">
+                        {{ form.name }}
+                    </div>
+                    <div class="mail">
+                        {{ form.email }}
+                    </div>
+                    <div class="pass">
+                        {{ form.password1 }}
+                    </div>
+                    <div class="con-pass">
+                        {{ form.password2 }}
+                    </div>
+                    <div class="admin">
+                        {{ form.is_admin }} {{ form.is_admin.label }}
+                    </div>
+                    <div class="btn">
+                        <button type="submit" class="Sign-btn">Sign Up</button>
+                    </div>
                 </div>
-                <div id="error-message"></div>
-                <div class="btn">
-                    <input type="submit" class="Sign-btn" value="Sign Up">
-                </div>
-                
             </form>
         </div>
-    </section>
-    <script src="Js/signup.js"></script>
-    <script src="Js/search.js"></script>
-    <script src="Js/logout.js"></script>
+    </div>
 </body>
 </html>

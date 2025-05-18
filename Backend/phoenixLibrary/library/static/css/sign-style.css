@@ -22,7 +22,6 @@ a {
     background-image: url(../Images/HomeBackground.gif);
     background-size: cover;
     background-position: center;
-    height: 100vh;
     position: relative;
     padding: 15px;
 }
@@ -134,7 +133,6 @@ a {
     
 }
 .SignUp .info .mail input,
-.SignUp .info .pass input,
 .SignUp .info .name input {
     padding: 10px;
     font-size: 16px;
@@ -145,6 +143,15 @@ a {
     margin-bottom: 30px; 
 }
 
+.SignUp .info .pass input{
+    padding: 10px;
+    font-size: 16px;
+    width: 70%;
+    border-radius: 10px;
+    box-shadow: 0px 0px 7px #aaa;
+    border: 1px solid #ccc;
+    margin-bottom: 30px; 
+}
 .SignUp .info .con-pass input {
     padding: 10px;
     font-size: 16px;
@@ -152,7 +159,9 @@ a {
     border-radius: 10px;
     box-shadow: 0px 0px 7px #aaa;
     border: 1px solid #ccc;
+    margin-bottom: 30px; 
 }
+
 input[type="checkbox"] {
     accent-color: #8a0f93; 
 }

@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Book</title>
-    <link rel="stylesheet" href="{% static "Css/admin-style.css" %}">
+    <link rel="stylesheet" href="{%static "Css/admin-style.css"%}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <section class="add-book">
+        <section class="add-book">
         <nav class="navbar">
             <div class="logo">Phoenix Library</div>
             <ul class="links">
@@ -25,44 +26,50 @@
         </nav>
         <div class="form-container">
             <h2 class="heading">Edit Book</h2>
-            <form action="#" method="post" enctype="multipart/form-data">
+            <form method="post" enctype="multipart/form-data">
+                <div class="error-message" style="display: none;"></div>
+                
                 <div class="form-content">
                     <div class="form-fields">
                         <div class="form-group">
                             <label for="title">Title</label>
-                            <input type="text" id="title" name="title" required value="Harry Potter and the Sorcerer's Stone">
+                            <input type="text" id="title" name="title" required value="{{ book.title }}">
                         </div>
                         <div class="form-group">
                             <label for="author">Author(s)</label>
-                            <input type="text" id="author" name="author" required value="J. K. Rowling">
+                            <input type="text" id="author" name="author" required value="{{ book.author }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="illustrator">Illustrator</label>
+                            <input type="text" id="illustrator" name="illustrator" value="{{ book.illustrator }}">
                         </div>
                         <div class="form-group">
                             <label for="price">Price</label>
-                            <input type="text" id="price" name="price" required value="$12.99">
+                            <input type="text" id="price" name="price" required value="{{ book.price }}">
                         </div>
                         <div class="form-group">
                             <label for="category">Category</label>
-                            <input type="text" id="category" name="category" required value="Fantasy">
+                            <input type="text" id="category" name="category" required value="{{ book.category }}">
                         </div>
                         <div class="form-group">
-                            <label for="info">Information</label>
-                            <textarea id="info" name="info" rows="5" required>Harry Potter has never been the star of a Quidditch team, scoring points while riding a broom far above the ground. He knows no spells, has never helped to hatch a dragon, and has never worn a cloak of invisibility.</textarea>
+                            <label for="description">Information</label>
+                            <textarea id="description" name="description" rows="5" required>{{ book.description }}</textarea>
                         </div>
                         <button type="submit" class="submit-btn">Update Book</button>
                     </div>
                     <div class="image-upload">
-                        <label for="cover-image" class="upload-box">
-                            <img src="https://prodimage.images-bn.com/pimages/9781338299144_p0_v4_s600x595.jpg" alt="Current Book Cover" class="current-cover">
+                        <label for="cover" class="upload-box">
+                            <img src="{{ book.cover_url }}" id="coverPreview" class="current-cover">
                             <p>Change Cover Image</p>
-                            <input type="file" id="cover-image" name="bookImage" accept="image/*">
+                            <input type="file" id="cover" name="cover" accept="image/*">
                         </label>
                     </div>
                 </div>
             </form>
         </div>
     </section>
-    <script src="Js/search.js"></script>
-    <script src="Js/logout.js"></script>
-    <script src="Js/EditBook.js"></script>
+    <script src="/static/java/EditBook.js"></script>
+    <script src="/static/java/logout.js"></script>
+    <script src="/static/java/EditBook.js"></script>
 </body>
 </html>

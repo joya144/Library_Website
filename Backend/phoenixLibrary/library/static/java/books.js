@@ -1,67 +1,65 @@
 const books = document.querySelector('.books');
 const modal = document.querySelector('.modal');
-let data = JSON.parse(localStorage.getItem("booksData"));
 
-if (!data) window.location.href = 'index.html';
-
-function showBooks(category, searchValue) {
-    books.innerHTML = '';
+function showBooks(category) {
     let filterData;
     if (category) {
-        filterData = data.filter(book => book.category.toLowerCase() === category.toLowerCase());
-    } else if (searchValue) {
-        filterData = data.filter(book => book.title.toLowerCase().includes(searchValue.toLowerCase()) ||
-            book.author.toLowerCase().includes(searchValue.toLowerCase()));
-    } else {
-        filterData = data;
-    }
+        books.innerHTML = '';
+        fetch(`/books/${category}/`)
+            .then(res => res.json())
+            .then(data => {
+                filterData = data
+                if (filterData.length === 0) {
+                    const h1 = document.createElement("h1");
+                    h1.textContent = "No Books Available";
+                    h1.classList.add("no-books-message");
+                    books.appendChild(h1);
+                    return;
+                }
 
-    if (filterData.length === 0) {
-        const h1 = document.createElement("h1");
-        h1.textContent = "No Books Available";
-        h1.classList.add("no-books-message");
-        books.appendChild(h1);
-        return;
-    }
+                filterData.forEach(book => {
+                    const { id, cover, title, author } = book;
+                    const bookItem = document.createElement('div');
+                    bookItem.classList.add('book');
+                    bookItem.innerHTML = `
+                    <a href="/books/bookDetails/${id}/">
+                        <img src="${cover}" alt="book cover">
+                        <div class="description">${title}</div>
+                        <div class="more">
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="author">by <u>${author}</u></div>
+                        </div>
+                    </a>
+                `;
 
-    filterData.forEach(book => {
-        const { id, cover, title, author } = book;
-        const bookItem = document.createElement('div');
-        bookItem.classList.add('book');
-        bookItem.innerHTML = `
-            <a href="bookDetails.html?id=${id}">
-                <img src="${cover}" alt="book cover">
-                <div class="description">${title}</div>
-                <div class="more">
-                    <div class="rating">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <div class="author">by <u>${author}</u></div>
-                </div>
-            </a>
-        `;
-        
-        if ((localStorage.getItem("isAdmin") || sessionStorage.getItem("isAdmin")) === "true") {
-            bookItem.innerHTML += `
-                <div class="buttons">
-                    <button class="edit"><a href="editBook.html?id=${id}">Edit</a></button>
-                    <button class="delete" data-id='${id}'>Delete</button>
-                </div> 
-            `;
-        }
-        books.appendChild(bookItem);
-    });
+                    if ((localStorage.getItem("isAdmin") || sessionStorage.getItem("isAdmin")) === "true") {
+                        bookItem.innerHTML += `
+                        <div class="buttons">
+                            <button class="edit"><a href="/books/editBook/${id}">Edit</a></button>
+                            <button class="delete" data-id='${id}'>Delete</button>
+                        </div> 
+                    `;
+                    }
+                    books.appendChild(bookItem);
+                });
+            }
+            )
+    }
+    else
+        window.location.reload()
 }
 
 function searchBook() {
     const params = new URLSearchParams(window.location.search);
     const value = params.get('value');
-    if (!value) showBooks();
-    else showBooks('', value);
+    if (value)
+        window.history.replaceState({}, document.title, window.location.pathname);
 }
 
 searchBook();
@@ -75,10 +73,39 @@ categories.addEventListener('click', function (e) {
     if (e.target.nodeName === 'I') showBooks();
 })
 
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
 function deleteBook(id) {
-    data = data.filter(book => book.id != id);
-    localStorage.setItem("booksData", JSON.stringify(data));
-    showBooks();
+    fetch(`/books/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        }
+    })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success)
+                alert('Book deleted!');
+            else
+                alert('Error: ' + (data.error || 'Could not delete book'));
+            showBooks();
+        })
+        .catch(err => alert('Fetch error: ' + err.message));
 }
 
 function preventClickOutside(e) {
@@ -105,28 +132,47 @@ function showModal(id) {
     }, { once: true })
 }
 
-if (localStorage.getItem("isLogged") || sessionStorage.getItem("isLogged")) {
-    const navLinks = document.querySelectorAll("nav .links li");
-    if ((localStorage.getItem("isAdmin") || sessionStorage.getItem("isAdmin")) === "true") {
-        navLinks.forEach(link => {
-            if (link.textContent == "My Books" || link.textContent == "Login" || link.textContent == "SignUp")
-                link.classList.add('hidden');
-            else
-                link.classList.remove('hidden');
-        });
+const navLinks = document.querySelectorAll("nav .links li");
 
-        books.addEventListener('click', function (e) {
-            if (e.target.classList.contains('delete')) {
-                const id = e.target.getAttribute('data-id');
-                showModal(id);
-            }
-        });
+function hideLinks(linkTexts) {
+    navLinks.forEach(link => {
+        const text = link.textContent.trim();
+        console.log(text);
+        if (linkTexts.includes(text))
+            link.classList.add('hidden');
+
+        else
+            link.classList.remove('hidden');
+    });
+}
+
+function adjustNav() {
+    const isLoggedIn = document.body.dataset.loggedIn === "true";
+    const isAdmin = document.body.dataset.isAdmin === "true";
+
+    if (isLoggedIn) {
+        if (isAdmin) {
+            hideLinks(["My Books", "Login", "SignUp"]);
+
+            // Show admin-only elements
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = 'flex';
+            });
+
+            // Optional: Add delete logic if books container exists
+            books.addEventListener('click', function (e) {
+                if (e.target.classList.contains('delete')) {
+                    const id = e.target.getAttribute('data-id');
+                    showModal(id);
+                }
+            });
+
+        } else {
+            hideLinks(["Add Book", "Login", "SignUp"]);
+        }
     } else {
-        navLinks.forEach(link => {
-            if (link.textContent == "Add Book" || link.textContent == "Login" || link.textContent == "SignUp")
-                link.classList.add('hidden');
-            else
-                link.classList.remove('hidden');
-        });
+        hideLinks(["My Books", "Add Book", "Logout"]);
     }
 }
+
+adjustNav();

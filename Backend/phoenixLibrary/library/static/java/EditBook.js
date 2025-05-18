@@ -1,95 +1,65 @@
 document.addEventListener('DOMContentLoaded', function() {
-    
-    const isLogged = localStorage.getItem('isLogged') || sessionStorage.getItem('isLogged');
-    const isAdmin = (localStorage.getItem('isAdmin') || sessionStorage.getItem('isAdmin')) === 'true';
+    const form = document.querySelector('form');
+    const coverInput = document.getElementById('cover');
+    const coverPreview = document.getElementById('coverPreview');
+    const errorDiv = document.querySelector('.error-message');
 
-    if (!isLogged || !isAdmin) {
-        alert('You must be logged in as an admin to edit books.');
-        window.location.href = 'index.html';
-        return;
-    }
+    // Image preview handler
+    coverInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                coverPreview.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const bookId = parseInt(urlParams.get('id'));
-    
-    const books = JSON.parse(localStorage.getItem('booksData')) || [];
-    
-    const bookToEdit = books.find(book => book.id === bookId);
-    
-    if (!bookToEdit) {
-        alert('The book is not available');
-        window.location.href = 'books.html';
-        return;
-    }
-    
-    document.getElementById('title').value = bookToEdit.title;
-    document.getElementById('author').value = bookToEdit.author;
-    document.getElementById('price').value = bookToEdit.price;
-    document.getElementById('category').value = bookToEdit.category;
-    document.getElementById('info').value = bookToEdit.description;
-    document.querySelector('.current-cover').src = bookToEdit.cover;
-    
-    const editForm = document.querySelector('form');
-    editForm.addEventListener('submit', function(e) {
+    form.addEventListener('submit', function(e) {
         e.preventDefault();
         
-        const updatedBook = {
-            id: bookId,
-            cover: bookToEdit.cover,
-            title: document.getElementById('title').value,
-            author: document.getElementById('author').value,
-            illustrator: bookToEdit.illustrator || '',
-            category: document.getElementById('category').value,
-            price: document.getElementById('price').value,
-            description: document.getElementById('info').value,
-            available: bookToEdit.available
-        };
+        // Basic validation
+        const requiredFields = ['title', 'author', 'price', 'category', 'description'];
+        let isValid = true;
         
-        if (!updatedBook.title || !updatedBook.author || !updatedBook.price || 
-            !updatedBook.category || !updatedBook.description) {
-            alert('Please fill in all required fields');
+        requiredFields.forEach(field => {
+            const input = document.getElementById(field);
+            if (!input.value.trim()) {
+                input.style.borderColor = 'red';
+                isValid = false;
+            }
+        });
+        
+        if (!isValid) {
+            errorDiv.textContent = 'Please fill all required fields';
+            errorDiv.style.display = 'block';
             return;
         }
         
-        const coverImageInput = document.getElementById('cover-image');
-        if (coverImageInput.files[0]) {
-            const file = coverImageInput.files[0];
-            
-            if (!file.type.match('image.*')) {
-                alert('Please select an image file (JPEG, PNG, etc.)');
-                return;
+        // Submit form
+        const formData = new FormData(form);
+        const submitBtn = form.querySelector('.submit-btn');
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.redirected) {
+                window.location.href = response.url;
             }
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                updatedBook.cover = e.target.result;
-                saveUpdatedBook(updatedBook, books);
-            };
-            reader.readAsDataURL(file);
-        } else {
-            saveUpdatedBook(updatedBook, books);
-        }
+        })
+        .catch(error => {
+            errorDiv.textContent = 'Error: ' + error;
+            errorDiv.style.display = 'block';
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Update Book';
+        });
     });
-    
-    document.getElementById('cover-image').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                document.querySelector('.current-cover').src = event.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-    });
-    
-    function saveUpdatedBook(updatedBook, allBooks) {
-        const updatedBooks = allBooks.map(book => 
-            book.id === updatedBook.id ? updatedBook : book
-        );
-        
-        localStorage.setItem('booksData', JSON.stringify(updatedBooks));
-        
-        alert(`Book updated successfully!`);
-        window.location.href = 'books.html';
-    }
 });

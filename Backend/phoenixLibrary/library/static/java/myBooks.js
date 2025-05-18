@@ -1,74 +1,36 @@
 const books = document.querySelector(".books");
 const modal = document.querySelector(".modal");
-const currentUserId = Number(localStorage.getItem("currentUser") || sessionStorage.getItem("currentUser"));
-const allUsers = JSON.parse(localStorage.getItem("usersData"));
-let userBooks = [];
 
-let data = JSON.parse(localStorage.getItem("booksData"));
-if (!data) window.location.href = "index.html";
-
-function noBooks() {
-  const h1 = document.createElement("h1");
-  h1.textContent = "No Borrowed Books";
-  h1.classList.add("no-books-message");
-  books.appendChild(h1);
-}
-
-if (!currentUserId || !allUsers) {
-  window.location.href = "index.html";
-}
-
-const currentUser = allUsers.find((user) => user.id === currentUserId);
-
-if (!currentUser) {
-  window.location.href = "index.html";
-}
-
-userBooks = [...currentUser.borrowedBooks];
-showBooks();
-
-function showBooks() {
-  books.innerHTML = "";
-  const filteredData = data.filter((book) => userBooks.includes(book.id));
-
-  if (filteredData.length === 0) {
-    noBooks();
-    return;
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.startsWith(name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
   }
-
-  filteredData.forEach((book) => {
-    const { id, cover, title, author } = book;
-    const bookItem = document.createElement("div");
-    bookItem.classList.add("book");
-    bookItem.innerHTML = `
-      <a href="bookDetails.html?id=${id}">
-        <img src="${cover}" alt="book cover">
-        <div class="description">${title}</div>
-        <div class="more">
-          <div class="rating">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <div class="author">by <u>${author}</u></div>
-        </div>
-      </a>
-      <button class="return" data-id='${id}'>Return</button>`;
-    books.appendChild(bookItem);
-  });
+  return cookieValue;
 }
 
 function returnBook(id) {
-  userBooks = userBooks.filter((bookId) => bookId != id);
-  currentUser.borrowedBooks = userBooks;
-  localStorage.setItem("usersData", JSON.stringify(allUsers));
-  data.forEach((book) => {
-    if (book.id == id) book.available = true;
-  });
-  localStorage.setItem("booksData", JSON.stringify(data));
-  showBooks();
+    fetch(`/mybooks/${id}`, {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': getCookie('csrftoken'), 
+      },
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success)
+        alert("Book Returned Successfully");
+      else
+        alert('Error: ' + (data.error || 'Could not return book'));
+      window.location.reload();
+    })
 }
 
 function preventClickOutside(e) {

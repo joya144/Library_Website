@@ -1,4 +1,4 @@
-{%load static%}
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,10 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Page</title>
-    <link rel="stylesheet" href="{%static "css/style.css"%}">
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
+<body data-logged-in="{{ user.is_authenticated|yesno:'true,false' }}" data-is-admin="{% if user.is_authenticated and user.role == 'admin' %}true{% else %}false{% endif %}">
     <section class="home">
         <nav class="navbar">
             <div class="logo">Phoenix Library</div>
@@ -34,8 +34,8 @@
             <button class="b2"> <a href="../signup/">Sign Up</a></button>
         </div>
     </section>
-    <script src="Js/search.js"></script>
-    <script src="Js/index.js"></script>
+    <script src="{% static 'java/search.js'%}"></script>
+    <script src="{% static 'java/index.js'%}"></script>
     <!-- <script src="Js/logout.js"></script> -->
 </body>
 </html>
