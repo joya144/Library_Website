@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My books</title>
+    <link rel="stylesheet" href="Assets/Css/my-books.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <section class="my-books">
+        <nav class="navbar">
+            <div class="logo">Phoenix Library</div>
+            <ul class="links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="#" class="active">My Books</a></li>
+                <li><a href="index.html" id="logout">Logout</a></li>
+            </ul>
+            <div class="search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for a book">
+            </div>
+        </nav>
+        <div class="books">
+        </div>
+        <div class="modal">
+            <h2><i class="fas fa-info-circle" style="margin-right: 10px;"></i>Return book</h2>
+            <p>Are you sure you want to return this book?</p>
+            <div class="buttons">
+                <button class="return">Return</button>
+                <button class="cancel">Cancel</button>
+            </div>
+        </div>
+        <script src="Js/myBooks.js"></script>
+        <script src="Js/search.js"></script>
+        <script src="Js/logout.js"></script>
+    </section>
+</body>
+</html>
