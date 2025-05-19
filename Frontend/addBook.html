@@ -15,7 +15,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="books.html">Books</a></li>
                 <li><a href="#" class="active">Add Book</a></li>
-                <li><a href="login.html">Login</a></li>
+                <li><a href="index.html" id="logout">LogOut</a></li>
             </ul>
             <div class="search">
                 <i class="fas fa-search"></i>
@@ -24,7 +24,7 @@
         </nav>
         <div class="form-container">
             <h2 class="heading">Add Book</h2>
-            <form action="#" method="post" enctype="multipart/form-data">
+            <form id="addBookForm" method="post" enctype="multipart/form-data">
                 <div class="form-content">
                     <div class="form-fields">
                         <div class="form-group">
@@ -41,7 +41,7 @@
                         </div>
                         <div class="form-group">
                             <label for="category">Category</label>
-                            <input type="text" id="category" name="category" required placeholder="Fantasy, Mystery, etc.">
+                            <input type="text" id="category" name="category" required placeholder="Enter the book type">
                         </div>
                         <div class="form-group">
                             <label for="info">Information</label>
@@ -51,7 +51,7 @@
                     </div>
                     <div class="image-upload">
                         <label for="cover-image" class="upload-box">
-                            <i class="fas fa-cloud-upload-alt"></i>
+                            <img src="Assets/Images/placeholder.jpg" class="current-cover" id="bookCover">
                             <p>Upload Cover Image</p>
                             <input type="file" id="cover-image" name="bookImage" accept="image/*" required>
                         </label>
@@ -60,5 +60,8 @@
             </form>
         </div>
     </section>
+    <script src="Js/AddBook.js"></script>
+    <script src="Js/search.js"></script>
+    <script src="Js/logout.js"></script>
 </body>
 </html>

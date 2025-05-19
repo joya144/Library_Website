@@ -64,9 +64,6 @@ body {
     margin: 10px 0;
 }
 
-.bookList .navbar .links li{
-    display: none;
-}
 
 .bookList .navbar .links li a {
     color: #ffffff;
@@ -109,8 +106,8 @@ body {
     border: none;
 }
 
-.visible{
-    display: inline !important;
+.hidden{
+    display: none;
 }
 
 .categories{
@@ -145,8 +142,9 @@ button:hover {
 }
 
 .categories i{
-    color: white;
+    color: #af7bc4;
     font-size: 22px;
+    cursor: pointer;
 }
 
 .categories::after{
@@ -250,9 +248,40 @@ button:hover {
     color: white;
 }
 
-.books .book .buttons .delete:hover{
+.delete:hover{
     background: linear-gradient(45deg, #c2185b, #6d0f28);
     color: #f8d7da;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(45deg, #930f66, #1F1F96);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    display: none;
+}
+
+
+.no-books-message {
+    font-size: 30px;
+    color: white;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    text-align: center;
+    z-index: 10;
+}
+
+@media (max-width: 590px){
+    .no-books-message {
+        top: 75%;
+    }
 }
 
 @media (min-width: 590px)

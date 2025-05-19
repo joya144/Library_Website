@@ -11,11 +11,11 @@
     <section class="home">
         <nav class="navbar">
             <div class="logo">Phoenix Library</div>
-            <ul class="links">
+            <ul class="links" id="navLinks">
                 <li><a href="#" class="active">Home</a></li>
                 <li><a href="books.html">Books</a></li>
-                <li><a href="signup.html">SignUp</a></li>
-                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html" id="signupLink">SignUp</a></li>
+                <li><a href="login.html" id="loginLink">Login</a></li>
             </ul>
             <div class="search">
                 <i class="fas fa-search"></i>
@@ -27,10 +27,13 @@
             <h2>A World of Books Awaits!</h2>
             <p>We believe that every book is a unique experience. Let us help you find the perfect one for you!</p>
         </div>
-        <div class="button">
+        <div class="button"  id="authButtons">
             <button class="b1"> <a href="login.html">Login</a></button>
             <button class="b2"> <a href="signup.html">Sign Up</a></button>
         </div>
     </section>
+    <script src="Js/search.js"></script>
+    <script src="Js/index.js"></script>
+    <!-- <script src="Js/logout.js"></script> -->
 </body>
 </html>

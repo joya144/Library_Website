@@ -201,6 +201,7 @@ button {
     cursor: pointer;
     transition: all 0.3s;
     font-size: 1.1rem;
+    transition: all 0.3s;
 }
 
 
@@ -216,6 +217,39 @@ button {
     color: white;
 }
 
+.return:hover{
+    background: linear-gradient(45deg, #c2185b, #6d0f28);
+    color: #f8d7da;
+}
+
+.cancel:hover{
+    color: black;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(45deg, #930f66, #1F1F96);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    display: none;
+}
+
+
+.no-books-message {
+    font-size: 30px;
+    color: white;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    text-align: center;
+    z-index: 10;
+}
 
 /* Medium devices (tablets, 768px and up) */
 @media (min-width: 768px) {

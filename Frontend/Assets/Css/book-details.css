@@ -9,6 +9,11 @@
     color: white;
 }
 
+.hidden {
+    display: none !important;
+}
+
+
 body {
     margin: 0;
     padding: 0;
@@ -22,7 +27,7 @@ body {
     background-position: center;
     min-height: 100vh;
     position: relative;
-    padding: 15px;
+    overflow-x: hidden;
 }
 
 
@@ -110,7 +115,7 @@ body {
 .content {
     position: relative;
     display: flex;
-    gap: 20px;
+    gap: 30px;
     color: rgb(241, 239, 227);
     width: fit-content;
     margin-inline: auto;
@@ -118,40 +123,33 @@ body {
 }
 
 .book-image {
-    position: relative;
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    line-height: 1.4;
-    flex-basis: 40%;
-    flex-shrink: 1;
 }
 
 .book-image img {
-    position: relative;
-    width: 70%;
-    border-radius: 0px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
 }
 
 .fav-btn {
     background: linear-gradient(45deg, #8a0f93, #1f1f96);
     color: white;
     border: none;
-    padding: 10px 50px;
+    padding: 10px 120px;
     border-radius: 30px;
     margin-top: 10px;
     transition: all 0.3s;
     font-size: 1.1rem;
     position: relative;
     
-}
-
-
-.fav-btn:hover {
-    background-color: white;
-    opacity: 1;
-    color: black;
-    background: linear-gradient(45deg, #1f1f96, #8a0f93);
 }
 
 
@@ -172,10 +170,16 @@ body {
     color: rgb(241, 239, 227);
 }
 
-.author{
+.author {
     text-decoration: underline;
     font-size: 1.2rem;
 }
+
+.Illustrator {
+    text-decoration: underline;
+    margin-top: 5px;
+}
+
 
 .harry{
     font-size: 1.3rem;
@@ -237,9 +241,74 @@ hr{
     line-height: 1.6;
     text-decoration: none;
     font-size: 1.4rem;
-
+    line-break: anywhere;
 }
 
+/* ******************************************************** */
+
+.book_details .modal {
+    display: none;
+}
+
+.book_details .modal.show {
+    display: block;
+}
+
+.book_details .modal.show ~ .content {
+    filter: blur(1px);
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(45deg, #930f66, #1F1F96);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    display: none;
+}
+
+.modal h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.modal p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.modal .buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.modal .buttons button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    background-color: #5c1478;
+    transition: background-color 0.3s;
+}
+
+.modal .buttons .borrow:hover {
+    background: linear-gradient(45deg, #b3157a, #2929b3);
+}
+
+
+.modal .buttons .cancel:hover {
+    background: linear-gradient(45deg, #b3157a, #2929b3);
+}
+
+
+ 
+/******************************************/
 
 /* Medium devices (tablets, 768px and up) */
 @media (min-width: 768px) {

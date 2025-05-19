@@ -14,18 +14,23 @@
             <ul class="links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="books.html" class="active">Books</a></li>
-                <li><a href="signup.html">SignUp</a></li>
-                <li><a href="login.html">Login</a></li>
+                <li><a id="signupLink" href="signup.html">SignUp</a></li>
+                <li><a id="loginLink" href="login.html">Login</a></li>
+                <li id="myBooksLink" ><a href="my-books.html">My Books</a></li>
+                <li id="addBookLink" ><a href="add-book.html">Add Book</a></li>
+                <li><a id="logoutLink" href="logout.html" >Logout</a></li>
+
             </ul>
             <div class="search">
                 <i class="fas fa-search"></i>
                 <input type="text" placeholder="Search for a book">
             </div>
         </nav>
-        <div class="content">
+        <div class="content" >
             <div class="book-info">
                 <h1>Harry Potter and the Sorcerer's Stone: 25th Anniversary Edition (Harry Potter Series #1)</h1>
-                <p class="author">by J. K. Rowling, Mary GrandPré (Illustrator)</p>
+                <div class="author">by J. K. Rowling </div>
+                <div class="Illustrator">Illustrated by Mary GrandPré</div>
                 <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐ 5.0<div class="harry">Fantasy</div></div>
                 <hr/>
                 <div class="type">Paperback</div>
@@ -38,6 +43,19 @@
                 <button class="fav-btn">Available</button>
             </div>
         </div>
+        <div class="books" >
+        </div>
+        <div class="modal">
+            <h2><i class="fas fa-info-circle" style="margin-right: 10px;"></i>Borrowing</h2>
+            <p>Are you sure you want to borrow this book?</p>
+            <div class="buttons">
+                <button class="borrow">borrow</button>
+                <button class="cancel">cancel</button>
+            </div>
+        </div>
+        <script src="Js/details.js"></script>
+        <script src="Js/search.js"></script>
+        <script src="Js/logout.js"></script>
     </section>
 </body>
 </html>

@@ -12,13 +12,13 @@
         <nav class="navbar">
             <div class="logo">Phoenix Library</div>
             <ul class="links">
-                <li class="visible"><a href="index.html">Home</a></li>
-                <li class="visible"><a href="#" class="active">Books</a></li>
-                <li><a href="#">Borrowed Books</a></li>
-                <li class="visible"><a href="signup.html">SignUp</a></li>
-                <li class="visible"><a href="login.html">Login</a></li>
-                <li><a href="#">Add Book</a></li>
-                <li><a href="../index.html">LogOut</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="active">Books</a></li>
+                <li class="hidden"><a href="myBooks.html">My Books</a></li>
+                <li><a href="signup.html">SignUp</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li class="hidden"><a href="addBook.html">Add Book</a></li>
+                <li class="hidden" id="logout"><a href="index.html">Logout</a></li>
             </ul>
             <div class="search">
                 <i class="fas fa-search"></i>
@@ -33,180 +33,22 @@
             <button>Science</button>
             <button>Technology</button>
             <button>Knowledge</button>
-            <button>Business</button>
-            <i class="fa-solid fa-list-check"></i>
+            <button>Fantasy</button>
+            <i class="fa-solid fa-book-open" title="Show all books"></i>
         </div>
         <div class="books">
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338299144_p0_v4_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Sorcerer's Stone (Harry Potter Series #1)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-                <div class="buttons">
-                    <button class="edit"><a href="">Edit</a></button>
-                    <button class="delete">Delete</button>
-                </div>
+        </div>
+        <div class="modal">
+            <h2><i class="fas fa-info-circle" style="margin-right: 10px;"></i>Delete book</h2>
+            <p>Are you sure you want to delete this book?</p>
+            <div class="buttons">
+                <button class="delete">Delete</button>
+                <button class="cancel">Cancel</button>
             </div>
-
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9780439064866_p0_v3_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Chamber of Secrets (Harry Potter Series #2)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878943_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Prisoner of Azkaban: 25th Anniversary Edition (Harry Potter Series #3)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878950_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Goblet of Fire: 25th Anniversary Edition (Harry Potter Series #4)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878967_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Order of the Phoenix: 25th Anniversary Edition (Harry Potter Series #5)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878974_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Half-Blood Prince: 25th Anniversary Edition (Harry Potter Series #6)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878981_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Deathly Hallows: 25th Anniversary Edition (Harry Potter Series #7)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9780439064866_p0_v3_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Deathly Hallows: 25th Anniversary Edition (Harry Potter Series #8)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878950_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Deathly Hallows: 25th Anniversary Edition (Harry Potter Series #9)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-
-            </div>
-            <div class="book">
-                <a href="bookDetails.html">
-                    <img src="https://prodimage.images-bn.com/pimages/9781338878943_p0_v2_s600x595.jpg" alt="book cover">
-                    <div class="description">Harry Potter and the Deathly Hallows: 25th Anniversary Edition (Harry Potter Series #10)</div>
-                    <div class="more">
-                        <div class="rating">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div class="author">by <u>J.k.Rowling</u></div>
-                    </div>
-                </a>
-
-            </div>
+        </div>
     </section>
+    <script src="Js/books.js"></script>
+    <script src="Js/search.js"></script>
+    <script src="Js/logout.js"></script>
 </body>
 </html>
